@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>INKHOUSE · chillhouse on inkchain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0a0f16;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #eef4fc;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    ::selection { background: #2a4b6e; color: #fff; }
+
+    .bg-glow {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(40, 80, 130, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 90% 80%, rgba(25, 55, 95, 0.25) 0%, transparent 60%),
+        radial-gradient(circle at 50% 50%, rgba(15, 30, 50, 0.6) 0%, transparent 70%),
+        #0a0f16;
+      z-index: -2;
+      animation: subtleDrift 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes subtleDrift {
+      0% { opacity: 0.9; transform: scale(1) rotate(0deg); }
+      100% { opacity: 1; transform: scale(1.04) rotate(0.5deg); }
+    }
+
+    .bg-particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: rgba(140, 180, 230, 0.3);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(100, 150, 220, 0.4);
+      animation: floatParticle 14s infinite linear;
+    }
+
+    .particle:nth-child(1) { left: 12%; top: 22%; animation-duration: 18s; }
+    .particle:nth-child(2) { left: 82%; top: 45%; animation-duration: 22s; animation-delay: 2s; width: 4px; height: 4px; }
+    .particle:nth-child(3) { left: 45%; top: 75%; animation-duration: 16s; animation-delay: 4s; }
+    .particle:nth-child(4) { left: 70%; top: 15%; animation-duration: 20s; animation-delay: 1s; }
+    .particle:nth-child(5) { left: 25%; top: 88%; animation-duration: 19s; animation-delay: 3s; width: 5px; height: 5px; }
+
+    @keyframes floatParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      50% { transform: translate(15px, -25px) scale(1.3); opacity: 0.7; }
+      100% { transform: translate(-10px, 15px) scale(0.9); opacity: 0.3; }
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.8rem 2rem 2.2rem;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0 1.4rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(70, 110, 160, 0.15);
+      margin-bottom: 0.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 800;
+      font-size: 1.9rem;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-decoration: none;
+      transition: transform 0.25s ease, filter 0.25s;
+    }
+
+    .logo span:first-child {
+      background: linear-gradient(135deg, #c8dcf5, #91b9e0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo .dot {
+      color: #6088b5;
+      font-size: 2.2rem;
+      line-height: 1;
+      margin: 0 -0.1rem;
+      text-shadow: 0 0 12px #3e6a96;
+    }
+
+    .logo span:last-child {
+      background: linear-gradient(135deg, #aac2e0, #587fa8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo:hover {
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 14px rgba(80, 140, 210, 0.35));
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .x-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(20, 32, 48, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(92, 138, 186, 0.25);
+      border-radius: 60px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #cbdae8;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .x-link:hover {
+      border-color: #7aa9d8;
+      background: rgba(35, 60, 90, 0.8);
+      color: #fff;
+      box-shadow: 0 8px 18px -8px rgba(70, 140, 220, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .contract-pill {
+      background: rgba(20, 32, 48, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(92, 138, 186, 0.3);
+      border-radius: 60px;
+      padding: 0.5rem 1.3rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #b4c8e0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .contract-pill:hover {
+      border-color: #5b8bb9;
+      background: rgba(30, 50, 75, 0.8);
+      color: #d6e6ff;
+      box-shadow: 0 8px 20px -8px rgba(70, 130, 200, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2.5rem 0 2rem;
+      animation: fadeUp 1s ease-out;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6f8fb0;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .kraken-badge {
+      background: rgba(60, 100, 150, 0.25);
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      border: 1px solid rgba(90, 140, 200, 0.35);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #b2ccf0;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 10vw, 6rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h1 .ink {
+      background: linear-gradient(145deg, #c6dcf5, #7da5cf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero h1 .house {
+      background: linear-gradient(145deg, #a5c2e3, #4e729a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      max-width: 740px;
+      font-size: 1.12rem;
+      color: #afc5de;
+      margin: 1.5rem 0 0.5rem;
+      line-height: 1.65;
+      padding: 0 0.5rem;
+    }
+
+    .hero-description strong { color: #d6e6fa; font-weight: 600; }
+
+    .kraken-quote {
+      font-size: 1rem;
+      font-style: italic;
+      color: #9bb5d4;
+      border-left: 2px solid #3a6185;
+      padding: 0.8rem 1.3rem;
+      margin: 1rem 0 1.8rem;
+      max-width: 620px;
+      text-align: left;
+      background: rgba(30, 50, 75, 0.25);
+      border-radius: 0 16px 16px 0;
+      backdrop-filter: blur(6px);
+      animation: gentlePulse 6s infinite alternate;
+    }
+
+    @keyframes gentlePulse {
+      0% { border-left-color: #3a6185; background: rgba(30, 50, 75, 0.2); }
+      100% { border-left-color: #6f9aca; background: rgba(45, 75, 110, 0.35); }
+    }
+
+    /* CTA group */
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      letter-spacing: 0.2px;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2b4d72, #173049);
+      color: #ffffff;
+      border: 1px solid rgba(130, 170, 220, 0.45);
+      box-shadow: 0 10px 22px -10px rgba(0, 30, 60, 0.7);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #36608a, #1f3e5e);
+      border-color: #86b0dc;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -12px #1a3b5a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #cbdae8;
+      border: 1px solid #3d678d;
+    }
+
+    .btn-outline:hover {
+      background: rgba(60, 100, 140, 0.25);
+      border-color: #83add8;
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    /* Trading buttons group */
+    .trade-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .btn-trade {
+      background: rgba(18, 32, 48, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(90, 140, 200, 0.35);
+      color: #c8dcf5;
+      padding: 0.75rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-trade:hover {
+      background: rgba(35, 60, 90, 0.9);
+      border-color: #7aa9d8;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(70, 140, 220, 0.4);
+    }
+
+    .btn-trade .trade-icon {
+      font-size: 1rem;
+    }
+
+    /* image showcase */
+    .image-showcase {
+      display: flex;
+      justify-content: center;
+      margin: 2.2rem 0 1.5rem;
+      animation: fadeScale 1.2s ease-out;
+    }
+
+    @keyframes fadeScale {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .image-frame {
+      position: relative;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 30px 50px -18px rgba(0, 10, 25, 0.8),
+                  0 0 0 1px rgba(90, 140, 200, 0.2),
+                  0 0 40px -10px rgba(50, 100, 170, 0.4);
+      transition: box-shadow 0.4s ease, transform 0.4s ease;
+      background: #111a24;
+    }
+
+    .image-frame:hover {
+      box-shadow: 0 40px 65px -18px rgba(10, 30, 60, 0.9),
+                  0 0 0 1px rgba(120, 170, 230, 0.5),
+                  0 0 60px -10px rgba(70, 130, 210, 0.6);
+      transform: scale(1.01);
+    }
+
+    .image-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.6s ease, filter 0.6s ease;
+      filter: brightness(0.98) contrast(1.02);
+    }
+
+    .image-frame:hover img {
+      transform: scale(1.03);
+      filter: brightness(1.03) contrast(1.05);
+    }
+
+    .image-caption {
+      text-align: center;
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      color: #90aac8;
+    }
+
+    /* features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 2rem;
+      width: 100%;
+    }
+
+    .card {
+      background: rgba(16, 26, 38, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(72, 110, 150, 0.22);
+      border-radius: 30px;
+      padding: 2.2rem 1.6rem;
+      text-align: center;
+      transition: all 0.35s ease;
+      animation: cardGlow 5s infinite alternate;
+    }
+
+    @keyframes cardGlow {
+      0% { border-color: rgba(72, 110, 150, 0.22); box-shadow: 0 0 0 rgba(60, 120, 180, 0); }
+      100% { border-color: rgba(102, 152, 210, 0.45); box-shadow: 0 10px 32px -14px rgba(60, 120, 180, 0.35); }
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #5585b5;
+      background: rgba(22, 34, 48, 0.85);
+      box-shadow: 0 24px 36px -14px #0f1f2e;
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      display: block;
+      filter: drop-shadow(0 0 10px #2f5577);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: #e6f0fd;
+    }
+
+    .card p { color: #a6bdd6; font-size: 0.95rem; line-height: 1.55; }
+
+    /* contract showcase */
+    .contract-showcase {
+      background: rgba(10, 20, 30, 0.75);
+      backdrop-filter: blur(14px);
+      border-radius: 44px;
+      padding: 1.7rem 2.2rem;
+      border: 1px solid #2b4b6a;
+      margin: 1.8rem 0 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      animation: borderPulse 5s infinite alternate;
+    }
+
+    @keyframes borderPulse {
+      0% { border-color: #2b4b6a; box-shadow: 0 0 0 rgba(60, 110, 170, 0); }
+      100% { border-color: #6292c4; box-shadow: 0 0 28px -8px rgba(70, 130, 210, 0.3); }
+    }
+
+    .contract-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #7d9bbd;
+      font-weight: 500;
+    }
+
+    .contract-address {
+      font-family: 'Inter', monospace;
+      font-size: 1.05rem;
+      font-weight: 500;
+      background: #0c1722;
+      padding: 0.8rem 1.8rem;
+      border-radius: 70px;
+      border: 1px solid #2f5272;
+      color: #c2daf5;
+      word-break: break-all;
+      text-align: center;
+      letter-spacing: 0.3px;
+      transition: all 0.25s;
+      cursor: pointer;
+      flex: 1 1 auto;
+      max-width: 100%;
+      position: relative;
+    }
+
+    .contract-address:hover {
+      background: #142535;
+      border-color: #86b2de;
+      color: #e7f0ff;
+    }
+
+    .copy-feedback {
+      font-size: 0.75rem;
+      color: #8abcf0;
+      margin-left: 0.6rem;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .contract-address.copied .copy-feedback { opacity: 1; }
+
+    .footer {
+      margin-top: auto;
+      padding: 1.8rem 0 0.8rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #5f7b99;
+      border-top: 1px solid rgba(60, 90, 120, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer .heart {
+      color: #c04f68;
+      animation: heartbeat 2.2s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    .footer .x-footer-link {
+      color: #6f95bd;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer .x-footer-link:hover { color: #b0d0f0; text-decoration: underline; }
+
+    @media (max-width: 720px) {
+      .container { padding: 1.2rem 1.2rem 1.8rem; }
+      .navbar { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+      .nav-right { width: 100%; justify-content: space-between; }
+      .x-link, .contract-pill { font-size: 0.75rem; padding: 0.45rem 1rem; }
+      .hero { padding: 1.8rem 0 2rem; }
+      .hero h1 { font-size: clamp(2.4rem, 12vw, 3.8rem); }
+      .hero-description { font-size: 1rem; }
+      .kraken-quote { font-size: 0.9rem; padding: 0.7rem 1rem; }
+      .btn { padding: 0.75rem 1.4rem; font-size: 0.85rem; }
+      .cta-group { flex-direction: column; align-items: center; width: 100%; }
+      .trade-group { flex-direction: column; align-items: center; width: 100%; }
+      .btn-trade { width: 100%; max-width: 280px; justify-content: center; }
+      .contract-showcase { flex-direction: column; align-items: stretch; padding: 1.3rem 1rem; }
+      .contract-address { font-size: 0.8rem; padding: 0.65rem 1rem; }
+      .features { gap: 1.2rem; }
+      .card { padding: 1.6rem 1rem; }
+      .image-frame { border-radius: 28px; }
+    }
+
+    @media (max-width: 420px) {
+      .logo { font-size: 1.6rem; }
+      .hero-tagline { font-size: 0.8rem; }
+      .contract-address { font-size: 0.7rem; }
+      .nav-right { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+      .x-link, .contract-pill { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .bg-glow, .particle, .card, .kraken-quote, .contract-showcase { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="container">
+    <header class="navbar">
+      <a href="#" class="logo" aria-label="INKHOUSE home">
+        <span>INK</span><span class="dot">·</span><span>HOUSE</span>
+      </a>
+      <div class="nav-right">
+        <a href="https://x.com/inkhouseu3km?s=11" target="_blank" rel="noopener noreferrer" class="x-link" aria-label="INKHOUSE on X">
+          <span>𝕏</span>
+          <span>@inkhouseu3km</span>
+        </a>
+        <div class="contract-pill" id="quickContract" title="Click to copy contract address">
+          <span>📋</span>
+          <span>0x0026...0b8e</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-tagline">
+          <span>KRAKEN GAVE US INKHOUSE</span>
+          <span class="kraken-badge">🐙 KRAKEN APPROVED</span>
+        </div>
+        <h1>
+          <span class="ink">INK</span><span class="house">HOUSE</span>
+        </h1>
+        <p class="hero-description">
+          <strong>INKHOUSE</strong> is the flagship chill house derivative launched on <strong>inkchain</strong>.
+          kraken LOVES chillhouse — it only makes sense to relaunch chillhouse on inkchain with the image they gave us.
+        </p>
+        <div class="kraken-quote">
+          <span>🐙</span> “kraken LOVES chillhouse” — official INKHOUSE mantra
+        </div>
+
+        <div class="cta-group">
+          <a href="#features" class="btn btn-primary" id="exploreBtn">
+            🌊 EXPLORE INKHOUSE
+          </a>
+          <button class="btn btn-outline" id="copyContractMain">
+            📋 COPY CONTRACT
+          </button>
+        </div>
+
+        <!-- Trading buttons -->
+        <div class="trade-group">
+          <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" class="btn-trade">
+            <span class="trade-icon"></span> PUMP.FUN
+          </a>
+          <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" class="btn-trade">
+            <span class="trade-icon"></span> DEXSCREENER
+          </a>
+        </div>
+      </section>
+
+      <section class="image-showcase" aria-label="INKHOUSE image">
+        <div>
+          <div class="image-frame">
+            <img src="ink.jpeg" alt="INKHOUSE — kraken approved chillhouse on inkchain" loading="lazy">
+          </div>
+          <div class="image-caption">INKHOUSE · kraken gave us this image</div>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-label="Why INKHOUSE">
+        <div class="card">
+          <span class="card-icon">🏠</span>
+          <h3>CHILL BY DESIGN</h3>
+          <p>Built for the relaxed, kraken-approved vibe. INKHOUSE is where chill meets chain.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">⛓️</span>
+          <h3>ON INKCHAIN</h3>
+          <p>Native to inkchain — fast, low-fee, and fully immersed in the ink ecosystem.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🐙</span>
+          <h3>KRAKEN BLESSED</h3>
+          <p>Directly inspired by kraken’s love for chillhouse. The image, the vibe, the legend.</p>
+        </div>
+      </section>
+
+      <section class="contract-showcase" aria-label="Contract address">
+        <div class="contract-label">CONTRACT ADDRESS</div>
+        <div class="contract-address" id="mainContractAddress" title="Click to copy full address">
+          0x00266e30576e571dd2bfb45a8a706f2cb1600b8e
+          <span class="copy-feedback">✅ copied!</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <span class="heart">❤</span> chillhouse derivative · relaunched on inkchain with kraken’s image
+      </p>
+      <p style="font-size: 0.7rem; opacity: 0.8;">
+        <a href="https://x.com/inkhouseu3km?s=11" target="_blank" rel="noopener noreferrer" class="x-footer-link">𝕏 @inkhouseu3km</a>
+        · contract: 0x00266e30576e571dd2bfb45a8a706f2cb1600b8e
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const FULL_ADDRESS = '0x00266e30576e571dd2bfb45a8a706f2cb1600b8e';
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return Promise.resolve(ok);
+        } catch (e) { return Promise.resolve(false); }
+      }
+
+      function showCopyFeedback(el) {
+        if (!el) return;
+        el.classList.add('copied');
+        if (el.id === 'quickContract') {
+          const span = el.querySelector('span:last-child');
+          if (span) {
+            const orig = span.textContent;
+            span.textContent = '✅ copied!';
+            setTimeout(() => { span.textContent = orig; }, 1500);
+          }
+        } else {
+          setTimeout(() => el.classList.remove('copied'), 2000);
+        }
+      }
+
+      document.getElementById('mainContractAddress')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        copyToClipboard(FULL_ADDRESS).then(ok => {
+          if (ok) showCopyFeedback(this);
+          else alert('Copy manually: ' + FULL_ADDRESS);
+        });
+      });
+
+      document.getElementById('copyContractMain')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        copyToClipboard(FULL_ADDRESS).then(ok => {
+          if (ok) {
+            showCopyFeedback(document.getElementById('mainContractAddress'));
+            const orig = this.innerHTML;
+            this.innerHTML = '✅ COPIED!';
+            setTimeout(() => { this.innerHTML = orig; }, 1500);
+          } else alert('Copy manually: ' + FULL_ADDRESS);
+        });
+      });
+
+      document.getElementById('quickContract')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        copyToClipboard(FULL_ADDRESS).then(ok => {
+          if (ok) showCopyFeedback(this);
+          else alert('Copy manually: ' + FULL_ADDRESS);
+        });
+      });
+
+      document.getElementById('exploreBtn')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
